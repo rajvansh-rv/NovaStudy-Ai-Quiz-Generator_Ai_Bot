@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaStudy  Smart Study Planner AI Agent</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Boxicons for modern icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+
+    <!-- Background Decorative Elements -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class='bx bxs-brain'></i>
+            <span>NovaStudy</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><button id="btn-check-performance" class="btn-try" style="background: var(--glass-bg); border: 1px solid var(--glass-border); cursor: pointer; color: var(--text-main) !important; font-size: 0.95rem; font-weight: 500;">Check Performance</button></li>
+            <li><a href="#home" class="btn-try">Try Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <!-- Hero Text (Placeholder elements before generating) -->
+            <div class="hero-content" id="hero-intro">
+                <h1 class="hero-title">Smart Study Planner <span class="gradient-text">AI</span></h1>
+                <p class="hero-subtitle">Generate notes, quizzes, and personalized study plans instantly</p>
+            </div>
+
+            <!-- Output Container (Initially Hidden) -->
+            <div class="output-container" id="output-area" style="display: none;">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="notes">Notes</button>
+                    <button class="tab-btn" data-tab="quiz">Quiz</button>
+                    <button class="tab-btn" data-tab="plan">Plan</button>
+                </div>
+
+                <!-- Notes Tab -->
+                <div class="tab-content" id="tab-notes">
+                    <h3>Generated Notes</h3>
+                    <div class="content-box">
+                        <p><strong>Topic Summary:</strong> The provided material covers the foundational concepts of
+                            modern computational mathematics. It highlights the primary focus on algorithmic efficiency.
+                        </p>
+                        <ul>
+                            <li><strong>Key Point 1:</strong> Introduction to core underlying structures.</li>
+                            <li><strong>Key Point 2:</strong> Understanding how neural networks interpret pattern
+                                mechanisms.</li>
+                            <li><strong>Key Point 3:</strong> Best practices methodologies for optimal processing speed.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Quiz Tab -->
+                <div class="tab-content" id="tab-quiz" style="display: none;">
+                    <h3>Practice Quiz</h3>
+                    <div class="content-box">
+                        <div class="quiz-item">
+                            <p><strong>Q1:</strong> What is the primary focus of algorithmic efficiency?</p>
+                            <label><input type="radio" name="q1"> A) Memory usage reduction</label>
+                            <label><input type="radio" name="q1"> B) Reducing execution time</label>
+                            <label><input type="radio" name="q1"> C) Both A and B</label>
+                        </div>
+                        <div class="quiz-item">
+                            <p><strong>Q2:</strong> Neural networks primarily detect:</p>
+                            <label><input type="radio" name="q2"> A) Linear code</label>
+                            <label><input type="radio" name="q2"> B) Underlying patterns</label>
+                            <label><input type="radio" name="q2"> C) Hardware faults</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Plan Tab -->
+                <div class="tab-content" id="tab-plan" style="display: none;">
+                    <h3>Personalized Study Plan</h3>
+                    <div class="content-box timeline">
+                        <div class="timeline-item">
+                            <strong>Day 1:</strong> Review the core foundational notes focusing on structures.
+                        </div>
+                        <div class="timeline-item">
+                            <strong>Day 2:</strong> Complete the generated practice quiz to gauge initial retention.
+                        </div>
+                        <div class="timeline-item">
+                            <strong>Day 3:</strong> Revise incorrect quiz answers and write a 1-page summary.
+                        </div>
+                        <div class="timeline-item">
+                            <strong>Day 4:</strong> Mock exam on the combined topics.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area (Always visible, goes below output when generated) -->
+            <div class="input-area" id="input-container">
+                <div class="input-box glass-panel">
+                    <textarea id="ai-input"
+                        placeholder="Paste your study material, topics, or notes here..."></textarea>
+                    <div class="input-actions">
+                        <input type="file" id="pdf-upload" accept=".pdf" style="display: none;">
+                        <button class="attach-btn" title="Upload Document"><i class='bx bx-paperclip'></i></button>
+                        <button id="generate-btn" class="generate-btn">
+                            <i class='bx bx-sparkles'></i> Generate
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2 class="section-title">Powerful Study Features</h2>
+            <div class="features-grid">
+                <div class="feature-card glass-panel">
+                    <div class="icon-box"><i class='bx bx-file'></i></div>
+                    <h3>Auto Summarization</h3>
+                    <p>Condense lengthy materials into easy-to-read summaries instantly, saving you hours.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="icon-box"><i class='bx bx-task'></i></div>
+                    <h3>Quiz Generation</h3>
+                    <p>Automatically create tailored practice questions to test and solidify your knowledge.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="icon-box"><i class='bx bx-user-circle'></i></div>
+                    <h3>Personalized Learning</h3>
+                    <p>Adapt to your unique learning style with custom recommendations and focus areas.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="icon-box"><i class='bx bx-calendar-event'></i></div>
+                    <h3>Smart Study Planning</h3>
+                    <p>Generate structured daily milestones and timelines to pace your learning beautifully.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Dashboard Modal -->
+        <div id="performance-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h2>Performance Dashboard</h2>
+                    <button id="close-modal" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" id="performance-data">
+                    <p>No performance data available yet. Complete a quiz to see your stats!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 NovaStudy AI Agent. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
